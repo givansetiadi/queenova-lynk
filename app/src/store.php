@@ -29,11 +29,23 @@ function render_store(array $t, bool $demo = false): never
     $configScript = "<script>Object.assign(window.CONFIG, $json);</script>";
 
     $first = preg_split('/\s+/', $name)[0] ?? $name;
+    $title = $name;
+    $desc = "Toko online $name. Lihat produk dan bayar aman lewat lynk.id.";
+    if ($demo) {
+        // Halaman demo per tema = halaman pendaratan pencarian "template lynk.id <gaya>".
+        $label = themes()[$theme] ?? $theme;
+        $title = "Template lynk.id $label (Demo) · Queenova Lynk";
+        $desc = "Coba langsung template toko lynk.id bertema $label. Produk sinkron otomatis, keranjang belanja, "
+            . "checkout tetap di lynk.id. Pasang di tokomu lewat lynk.queenovatech.com.";
+        $canonical = 'https://' . request_host() . '/' . $theme;
+        $html = str_replace('<meta name="description" content="{{description}}">',
+            '<meta name="description" content="{{description}}">' . "\n" . '<link rel="canonical" href="' . e($canonical) . '">', $html);
+    }
     $repl = [
         '{{config}}' => $configScript,
         '{{v}}' => APP_VERSION,
-        '{{title}}' => e($name),
-        '{{description}}' => e("Toko online $name. Lihat produk dan bayar aman lewat lynk.id."),
+        '{{title}}' => e($title),
+        '{{description}}' => e($desc),
         '{{name}}' => e($name),
         '{{username}}' => e($username),
         '{{slug}}' => e(strtolower(preg_replace('/[^a-z0-9]+/i', '', $username) ?: 'toko')),
@@ -135,5 +147,20 @@ function not_found_page(string $host): never
     echo '<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         . '<title>Toko tidak ditemukan</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.6 system-ui,sans-serif;background:#F6F4EF;color:#222;text-align:center;padding:24px">'
         . '<div><h1 style="margin:0 0 8px;font-size:28px">Toko tidak ditemukan</h1><p style="margin:0;color:#666">Alamat <b>' . e($host) . '</b> belum terdaftar atau sedang tidak aktif.</p></div></body></html>';
+    exit;
+}
+
+/** Sitemap demo.<domain>: satu URL per tema, supaya tiap tema bisa muncul di Google. */
+function demo_sitemap(string $host): never
+{
+    $base = 'https://' . $host . '/';
+    $out = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach (array_keys(themes()) as $id) {
+        $out .= '  <url><loc>' . htmlspecialchars($base . $id, ENT_XML1) . "</loc></url>\n";
+    }
+    $out .= "</urlset>\n";
+    header('Content-Type: application/xml; charset=utf-8');
+    header('Cache-Control: public, max-age=3600');
+    echo $out;
     exit;
 }

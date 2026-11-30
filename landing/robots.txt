@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lynk.queenovatech.com/sitemap.xml
+Sitemap: https://demo.queenovatech.com/sitemap.xml

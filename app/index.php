@@ -27,6 +27,7 @@ if (!$tenant) not_found_page($host);
 
 // Mode demo: demo.<domain>/<tema> menampilkan toko demo dengan tema pilihan.
 $demo = cfg('demo_subdomain');
+if ($demo && $label === $demo && $path === '/sitemap.xml') demo_sitemap($host);
 if ($demo && $label === $demo && preg_match('~^/([a-z0-9-]+)/?$~', $path, $m) && isset(themes()[$m[1]])) {
     $tenant['theme'] = $m[1];
     render_store($tenant, true);
