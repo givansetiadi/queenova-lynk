@@ -97,6 +97,13 @@ h1, h2, h3 { font-family: var(--f-head); letter-spacing: -.02em; text-wrap: bala
 @media (min-width: 900px) { .menu { display: flex; } }
 .nav .btn { min-height: 44px; padding: 0 16px; font-size: 14.5px; border-radius: 12px; margin-left: auto; box-shadow: 0 3px 0 var(--ink); }
 @media (min-width: 900px) { .nav .btn { margin-left: 0; } }
+/* Tombol "Template" di nav khusus HP (di desktop sudah ada di menu) */
+.nav .btn + .btn { margin-left: 0; }
+.nav .nav-tpl svg { width: 17px; height: 17px; }
+@media (min-width: 900px) { .nav .nav-tpl { display: none; } }
+/* Di HP sempit, tombol Chat di nav disembunyikan: sudah ada tombol Chat melayang di pojok bawah */
+@media (max-width: 559px) { .nav .wrap { gap: 10px; } .nav .btn-wa { display: none; } .nav .btn { padding: 0 14px; } }
+@media (max-width: 379px) { .logo small { display: none; } }
 
 /* Hero */
 .hero { background: var(--butter); border-bottom: 2px solid var(--ink); border-radius: 0 0 48px 48px; overflow: hidden; }
@@ -336,11 +343,12 @@ footer a { color: var(--ink); }
   <div class="wrap">
     <a class="logo" href="#top"><span class="logo-mark" id="logo-mark"></span><span><span id="brand"></span><small>Template etalase lynk.id</small></span></a>
     <nav class="menu" aria-label="Menu">
+      <a href="#template">Template</a>
       <a href="#kenapa">Kenapa</a>
       <a href="#cara">Cara kerja</a>
-      <a href="#template">Template</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <a class="btn btn-paper nav-tpl" href="#template"><span data-ic="grid"></span>Template</a>
     <a class="btn btn-wa" data-wa="nav" target="_blank" rel="noopener"><span data-ic="wa"></span>Chat</a>
   </div>
 </header>
@@ -351,12 +359,13 @@ footer a { color: var(--ink); }
       <div class="hero-copy">
         <span class="eyebrow">Khusus penjual <b>lynk.id</b> ✦ UMKM & kreator</span>
         <h1>Bikin toko lynk.id kamu <em>beda</em> dari yang lain.</h1>
-        <p class="lead">Halaman toko dengan desain sendiri yang langsung tersambung ke produk lynk.id kamu. Pembeli lihat etalase yang cantik, bayarnya tetap aman lewat lynk.id. <b>Saya yang pasang, kamu tinggal jualan.</b></p>
+        <p class="lead">Pilih dari <b><span data-tpl-count></span> desain toko</b> yang langsung tersambung ke produk lynk.id kamu. Pembeli lihat etalase yang cantik, bayarnya tetap aman lewat lynk.id. <b>Saya yang pasang, kamu tinggal jualan.</b></p>
         <div class="hero-ctas">
-          <a class="btn btn-ink" href="#template">Lihat template <span data-ic="down"></span></a>
+          <a class="btn btn-ink" href="#template"><span>Lihat <span data-tpl-count></span> template</span><span data-ic="down"></span></a>
           <a class="btn btn-wa" data-wa="hero" target="_blank" rel="noopener"><span data-ic="wa"></span>Tanya via WhatsApp</a>
         </div>
         <div class="proof">
+          <span><span data-ic="check"></span>Mulai <b data-min-price></b></span>
           <span><span data-ic="check"></span>Produk update otomatis</span>
           <span><span data-ic="check"></span>Checkout tetap di lynk.id</span>
           <span><span data-ic="check"></span>Dipasangkan sampai jadi</span>
@@ -370,6 +379,31 @@ footer a { color: var(--ink); }
       </div>
     </div>
     <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+  </section>
+
+  <section class="block" id="template">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Galeri template</span>
+        <h2>Pilih gaya <span class="hl">tokomu</span>.</h2>
+        <p>Arahkan kursor ke layar HP untuk melihat isi halaman, atau ketuk untuk lihat penuh. Template baru terus ditambahkan.</p>
+      </div>
+      <div class="gal-bar">
+        <div class="chips" id="chips" role="group" aria-label="Filter gaya template"></div>
+        <div class="gal-tools">
+          <label class="sort"><span class="sr-only">Urutkan template</span>
+            <select id="sort" aria-label="Urutkan template">
+              <option value="pilihan">Pilihan kami</option>
+              <option value="terbaru">Terbaru</option>
+              <option value="murah">Harga termurah</option>
+              <option value="mahal">Harga termahal</option>
+            </select>
+          </label>
+          <span class="gal-count" id="gal-count" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
   </section>
 
   <section class="block" id="kenapa">
@@ -436,32 +470,7 @@ footer a { color: var(--ink); }
     </div>
   </section>
 
-  <section class="block" id="template">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Galeri template</span>
-        <h2>Pilih gaya <span class="hl">tokomu</span>.</h2>
-        <p>Arahkan kursor ke layar HP untuk melihat isi halaman, atau ketuk untuk lihat penuh. Template baru terus ditambahkan.</p>
-      </div>
-      <div class="gal-bar">
-        <div class="chips" id="chips" role="group" aria-label="Filter gaya template"></div>
-        <div class="gal-tools">
-          <label class="sort"><span class="sr-only">Urutkan template</span>
-            <select id="sort" aria-label="Urutkan template">
-              <option value="pilihan">Pilihan kami</option>
-              <option value="terbaru">Terbaru</option>
-              <option value="murah">Harga termurah</option>
-              <option value="mahal">Harga termahal</option>
-            </select>
-          </label>
-          <span class="gal-count" id="gal-count" aria-live="polite"></span>
-        </div>
-      </div>
-      <div class="gallery" id="gallery"></div>
-    </div>
-  </section>
-
-  <section class="block" style="padding-top:0">
+  <section class="block">
     <div class="wrap">
       <div class="pack">
         <div>
@@ -642,6 +651,7 @@ const ICON = {
   check: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.6"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
   minus: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.6"><path d="M6 12h12"/></svg>`,
   down: `<svg viewBox="0 0 24 24" ${S}><path d="M12 5v14M6 13l6 6 6-6"/></svg>`,
+  grid: `<svg viewBox="0 0 24 24" ${S}><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>`,
   sync: `<svg viewBox="0 0 24 24" ${S}><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>`,
   lock: `<svg viewBox="0 0 24 24" ${S}><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
   cart: `<svg viewBox="0 0 24 24" ${S}><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>`,
@@ -704,7 +714,9 @@ if (CONFIG.price) {
   $("#price").hidden = false;
   $("#price").innerHTML = `${esc(CONFIG.price)}${CONFIG.priceNote ? `<small>${esc(CONFIG.priceNote)}</small>` : ""}`;
 }
-$("#incl").innerHTML = CONFIG.includes.map((x) => `<li>${ICON.check}<span>${esc(x)}</span></li>`).join("");
+document.querySelectorAll("[data-tpl-count]").forEach((el) => { el.textContent = CONFIG.templates.length; });
+document.querySelectorAll("[data-min-price]").forEach((el) => { el.textContent = rupiah(Math.min(...Object.values(PRICE_TIER).map((p) => p[0]))); });
+$("#incl").innerHTML =CONFIG.includes.map((x) => `<li>${ICON.check}<span>${esc(x)}</span></li>`).join("");
 
 const words = ["Etalase cantik", "Produk sinkron otomatis", "Checkout aman di lynk.id", "Keranjang belanja", "Cari & filter produk", "Nyaman di HP", "Dipasangkan sampai jadi"];
 $("#marquee").innerHTML = [...words, ...words].map((w) => `<span>${esc(w)}</span>`).join("");
