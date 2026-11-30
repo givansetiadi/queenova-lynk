@@ -391,6 +391,26 @@ footer a { color: var(--ink); }
 .lb-foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; padding: 14px 16px; border-top: 2px solid var(--ink); }
 .lb-foot .btn { width: 100%; min-height: 50px; padding: 0 12px; }
 
+/* Tombol "Lihat N template": mini preview tema yang berganti, kilatan cahaya, panah memantul */
+.btn-tpl { position: relative; overflow: hidden; isolation: isolate; padding-left: 14px; }
+.btn-tpl::after { content: ""; position: absolute; inset: -10% -30%; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+  transform: translateX(-100%); animation: tpl-shine 3.4s ease-in-out 1.6s infinite; }
+@keyframes tpl-shine { 0%, 50% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+.tpl-stack { display: inline-flex; align-items: center; padding-left: 4px; }
+.tpl-stack img { width: 24px; height: 32px; border-radius: 6px; border: 2px solid #fff; background: #fff; object-fit: cover; object-position: top; display: block;
+  margin-left: -10px; box-shadow: 0 2px 6px rgba(0,0,0,.35); transition: transform .25s cubic-bezier(.3,1.5,.5,1), margin .25s; }
+.tpl-stack img:first-child { margin-left: 0; transform: rotate(-10deg); }
+.tpl-stack img:nth-child(2) { position: relative; z-index: 1; transform: translateY(-2px); }
+.tpl-stack img:nth-child(3) { transform: rotate(10deg); }
+.btn-tpl:hover .tpl-stack img { margin-left: -4px; }
+.btn-tpl:hover .tpl-stack img:first-child { margin-left: 0; transform: rotate(-16deg) translateY(1px); }
+.btn-tpl:hover .tpl-stack img:nth-child(2) { transform: translateY(-5px) scale(1.08); }
+.btn-tpl:hover .tpl-stack img:nth-child(3) { transform: rotate(16deg) translateY(1px); }
+.tpl-stack img.swap { animation: tpl-swap .45s cubic-bezier(.3,1.6,.5,1); }
+@keyframes tpl-swap { from { opacity: 0; scale: .3; } to { opacity: 1; scale: 1; } }
+.tpl-arrow { display: inline-flex; animation: tpl-bounce 1.4s ease-in-out infinite; }
+@keyframes tpl-bounce { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 4px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -419,7 +439,7 @@ footer a { color: var(--ink); }
         <h1>Bikin toko lynk.id kamu <em>beda</em> dari yang lain.</h1>
         <p class="lead">Pilih dari <b><span data-tpl-count></span> desain toko</b> yang langsung tersambung ke produk lynk.id kamu. Pembeli lihat etalase yang cantik, bayarnya tetap aman lewat lynk.id. <b>Saya yang pasang, kamu tinggal jualan.</b></p>
         <div class="hero-ctas">
-          <a class="btn btn-ink" href="#template"><span>Lihat <span data-tpl-count></span> template</span><span data-ic="down"></span></a>
+          <a class="btn btn-ink btn-tpl" href="#template"><span class="tpl-stack" id="tpl-stack" aria-hidden="true"></span><span>Lihat <span data-tpl-count></span> template</span><span class="tpl-arrow"><span data-ic="down"></span></span></a>
           <a class="btn btn-wa" data-wa="hero" target="_blank" rel="noopener"><span data-ic="wa"></span>Tanya via WhatsApp</a>
         </div>
         <div class="proof">
@@ -790,6 +810,28 @@ $("#stage").insertAdjacentHTML("beforeend", order.map((t, i) => {
   const cls = order.length === 3 ? ["p1", "p2", "p3"][i] : "p2";
   return `<div class="phone ${cls}"><img src="${esc(t.image)}" alt="Contoh template lynk.id ${esc(t.name)}" loading="eager"></div>`;
 }).join(""));
+
+// Tombol "Lihat N template": 3 mini preview yang berganti. Hanya memutar 12 template pertama
+// (gambar yang sama dengan galeri awal) supaya tidak mengunduh 80 gambar di HP.
+{
+  const pool = CONFIG.templates.filter((t) => t.image).slice(0, 12);
+  const stack = $("#tpl-stack");
+  if (pool.length >= 3) {
+    let at = 0;
+    stack.innerHTML = [0, 1, 2].map((i) => `<img src="${esc(pool[i].image)}" alt="">`).join("");
+    const imgs = [...stack.children];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!still) setInterval(() => {
+      if (document.hidden) return;
+      at = (at + 1) % pool.length;
+      imgs.forEach((img, i) => setTimeout(() => {
+        img.classList.remove("swap"); void img.offsetWidth;
+        img.src = pool[(at + i) % pool.length].image;
+        img.classList.add("swap");
+      }, i * 90));
+    }, 1800);
+  } else stack.remove();
+}
 
 /* ---------- Galeri ---------- */
 let activeTag = "Semua";
