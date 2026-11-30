@@ -57,6 +57,7 @@
         { "@type": "Question", "name": "Berapa harga template lynk.id?", "acceptedAnswer": { "@type": "Answer", "text": "Mulai Rp79.000 sampai Rp149.000 tergantung tingkat kerumitan desain. Harga sudah termasuk pemasangan sampai online." } },
         { "@type": "Question", "name": "Apakah saya tetap pakai akun lynk.id?", "acceptedAnswer": { "@type": "Answer", "text": "Ya. Produk, pesanan, dan pembayaran tetap di akun lynk.id kamu. Website ini jadi etalase yang lebih cantik, checkout-nya tetap di lynk.id." } },
         { "@type": "Question", "name": "Kalau saya tambah produk baru, harus update website juga?", "acceptedAnswer": { "@type": "Answer", "text": "Tidak. Produk diambil langsung dari lynk.id, jadi produk baru dan perubahan harga muncul sendiri dalam beberapa menit." } },
+        { "@type": "Question", "name": "Apakah API key lynk.id saya aman?", "acceptedAnswer": { "@type": "Answer", "text": "Aman. API key memberi akses ke produk dan fungsi checkout, jadi kami simpan hanya di server Queenova dalam bentuk terenkripsi, tidak pernah ditampilkan di website atau dicatat di log. Kamu bisa menghapusnya lewat tombol Disconnect, atau revoke key di lynk.id lalu membuat key baru kapan saja." } },
         { "@type": "Question", "name": "Bisa pakai domain sendiri?", "acceptedAnswer": { "@type": "Answer", "text": "Bisa. Kalau kamu punya domain (misalnya namatoko.com), saya bantu sambungkan. Domain dibeli terpisah." } }
       ]
     }
@@ -548,6 +549,23 @@ footer a { color: var(--ink); }
     </div>
   </section>
 
+  <section class="block" id="keamanan" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Keamanan</span>
+        <h2>API key kamu <span class="hl">aman bersama kami</span>.</h2>
+        <p>Supaya produk bisa tampil otomatis, website butuh API key dari akun lynk.id kamu. Begini cara kami menjaganya.</p>
+      </div>
+      <div class="features">
+        <div class="feat"><div class="feat-ic"><span data-ic="key"></span></div><h3>Untuk apa API key?</h3><p>API key memberi akses ke data produk dan fungsi checkout di akun lynk.id kamu. Karena itu kami memperlakukannya seperti kunci toko.</p></div>
+        <div class="feat"><div class="feat-ic"><span data-ic="lock"></span></div><h3>Disimpan terenkripsi</h3><p>Key hanya disimpan di server (backend) Queenova dalam bentuk terenkripsi. Tidak pernah ditulis di kode halaman website.</p></div>
+        <div class="feat"><div class="feat-ic"><span data-ic="eye"></span></div><h3>Tidak pernah ditampilkan</h3><p>Key tidak dikirim ke browser pembeli dan tidak dicatat di log. Tidak ada yang bisa melihatnya dari halaman tokomu.</p></div>
+        <div class="feat"><div class="feat-ic"><span data-ic="x"></span></div><h3>Putuskan kapan saja</h3><p>Ada tombol Disconnect untuk menghapus key dari sistem Queenova. Setelah diputus, key tidak tersimpan lagi di tempat kami.</p></div>
+        <div class="feat"><div class="feat-ic"><span data-ic="sync"></span></div><h3>Kendali tetap di kamu</h3><p>Kamu bisa revoke key kapan saja di lynk.id (Settings → Integrations → API Keys), lalu membuat key baru.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="block">
     <div class="wrap">
       <div class="pack">
@@ -576,6 +594,7 @@ footer a { color: var(--ink); }
         <details><summary>Apakah saya tetap pakai akun lynk.id?</summary><p>Ya. Produk, pesanan, dan pembayaran tetap di akun lynk.id kamu. Website ini jadi etalase yang lebih cantik, checkout-nya tetap di lynk.id.</p></details>
         <details><summary>Kalau saya tambah produk baru, harus update website juga?</summary><p>Tidak. Produk diambil langsung dari lynk.id, jadi produk baru dan perubahan harga muncul sendiri dalam beberapa menit.</p></details>
         <details><summary>Apa saja yang perlu saya siapkan?</summary><p>Akun lynk.id, API key dari menu Settings → Integrations → API Keys di lynk.id (saya pandu cara membuatnya), foto profil, dan link sosmed yang mau ditampilkan.</p></details>
+        <details><summary>Apakah API key lynk.id saya aman?</summary><p>Aman. API key memberi akses ke produk dan fungsi checkout, jadi kami simpan hanya di server Queenova dalam bentuk terenkripsi, tidak pernah ditampilkan di website atau dicatat di log. Kamu bisa menghapusnya lewat tombol Disconnect, atau revoke key di lynk.id lalu membuat key baru kapan saja.</p></details>
         <details><summary>Pembeli bayarnya ke mana?</summary><p>Ke lynk.id, sama seperti biasa. Uang masuk ke saldo lynk.id kamu. Website ini tidak menyimpan data pembayaran.</p></details>
         <details><summary>Bisa pakai domain sendiri?</summary><p>Bisa. Kalau kamu punya domain (misalnya namatoko.com), saya bantu sambungkan. Domain dibeli terpisah.</p></details>
         <details><summary>Bisa minta warna atau detail disesuaikan?</summary><p>Bisa. Nama, foto, bio, sosmed, dan teks sudah termasuk. Perubahan warna atau desain lainnya bisa dibicarakan lewat WhatsApp.</p></details>
@@ -740,6 +759,7 @@ const ICON = {
   chart: `<svg viewBox="0 0 24 24" ${S}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
   store: `<svg viewBox="0 0 24 24" ${S}><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/></svg>`,
   x: `<svg viewBox="0 0 24 24" ${S} stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
+  key: `<svg viewBox="0 0 24 24" ${S}><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 7l3 3M14 9l2 2"/></svg>`,
   eye: `<svg viewBox="0 0 24 24" ${S}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`,
   play: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>`
 };
