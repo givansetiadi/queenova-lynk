@@ -1,0 +1,20 @@
+{
+  "maxAgeDays": 30,
+  "maxPerSource": 300,
+  "sources": {
+    "remotive": true,
+    "remoteok": true,
+    "weworkremotely": true,
+    "jobicy": true,
+    "himalayas": true,
+    "ats": true
+  },
+  "himalayasPages": 5,
+  "ats": {
+    "greenhouse": ["xendit"],
+    "lever": [],
+    "ashby": []
+  },
+  "include": [],
+  "exclude": ["senior director", "vice president", "\\bvp\\b", "18\\+", "onlyfans"]
+}
