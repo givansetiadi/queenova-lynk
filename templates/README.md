@@ -85,6 +85,7 @@ Tiap folder tema berdiri sendiri dan bisa di-deploy terpisah (Vercel).
 | `swatch/` | Kipas kartu sampel cat. Setiap produk jadi kartu warna bernomor dan bernama. |
 | `soft-ui/` | Neumorphism: semua elemen timbul lembut, tombol aktif tampak tertekan. Sangat nyaman di mata. |
 | `buku-ceria/` | Buku anak PAUD & TK: pelangi, buku membalik halaman, tokoh yang menyapa, balon bisa dipecahkan, balok huruf yang membaca, produk = sampul buku. |
+| `papan-loker/` | Papan lowongan kerja: hero pencarian + statistik, filter lokasi/tipe/kategori, kartu lowongan (gaji, batas lamaran), simpan & bagikan lowongan. Format penulisan lowongan ada di komentar CONFIG. |
 | `_base/` | Sumber bersama: `app.js`, `base.css`, `dev-server.js`, `lib/lynk.js` |
 
 Semua tema selain `alam`, `sage`, dan `kawaii-pink` memakai `base.css` (struktur bersama) + CSS tema di `index.html`.

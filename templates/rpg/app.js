@@ -2,6 +2,12 @@
    app.js — logika bersama semua tema (data lynk.id, cari, filter, keranjang).
    Tema cukup menyediakan elemen dengan id yang dipakai di bawah, lalu
    mendefinisikan window.CONFIG sebelum file ini dimuat.
+   Kait opsional untuk tema yang butuh tampilan sendiri:
+     CONFIG.card(p, ctx)   → HTML kartu sendiri (ctx: i, ws, wide, inCart, out, off)
+     CONFIG.filter(p)      → false untuk menyembunyikan produk (filter tambahan tema)
+     CONFIG.order(list)    → urutan sendiri setelah filter
+   Event: "lynk:data" (detail.products) dan "lynk:render" (detail.shown, detail.total).
+   Helper untuk tema ada di window.LYNK (esc, fmt, highlight, withUtm, refresh, …).
    Jangan edit per tema; salin ulang dari _base/app.js kalau ada perbaikan.
    ===================================================================== */
 (() => {
@@ -23,7 +29,8 @@ const DEFAULT_TEXT = {
   wait: "Sebentar ya…",
   ready: "Siap dibayar!",
   added: "Masuk keranjang",
-  copied: "Link halaman disalin"
+  copied: "Link halaman disalin",
+  noun: "produk"
 };
 
 const CONFIG = window.CONFIG;
@@ -163,6 +170,7 @@ function filtered() {
       const hay = norm(`${p.name} ${p.description || ""} ${typeLabel(p.type)}`);
       if (!ws.every((w) => hay.includes(w))) return false;
     }
+    if (typeof CONFIG.filter === "function" && !CONFIG.filter(p)) return false;
     return true;
   });
   const sorters = {
@@ -172,6 +180,7 @@ function filtered() {
     az: (a, b) => a.name.localeCompare(b.name, "id")
   };
   if (sorters[state.sort]) list = [...list].sort(sorters[state.sort]);
+  if (typeof CONFIG.order === "function") list = CONFIG.order([...list]);
   return list;
 }
 
@@ -187,6 +196,7 @@ function renderChips() {
 
 function cardHTML(p, i, ws, wide) {
   const off = discount(p), out = p.in_stock === false, inCart = state.cart.has(p.id);
+  if (typeof CONFIG.card === "function") return CONFIG.card(p, { i, ws, wide, inCart, out, off });
   const detail = esc(withUtm(p.url || p.checkout_url, p.id));
   const add = p.cart_ok && !out
     ? `<button class="add${inCart ? " in" : ""}" type="button" data-add="${esc(p.id)}" aria-label="${inCart ? "Sudah di keranjang" : "Tambah ke keranjang"}: ${esc(p.name)}" title="${inCart ? "Sudah di keranjang" : "Tambah ke keranjang"}">${inCart ? ICON.check : ICON.cartPlus}</button>`
@@ -219,9 +229,10 @@ function renderGrid() {
   const wideFirst = !active && state.sort === "rec" && list.length % 2 === 1;
   $("#grid").innerHTML = list.length
     ? list.map((p, i) => cardHTML(p, i, ws, wideFirst && i === 0)).join("")
-    : `<div class="empty"><b>${esc(T.emptySearchTitle)}</b>${state.q ? `Tidak ada produk dengan kata "${esc(state.q)}".` : "Tidak ada produk untuk filter ini."}<br><button class="linkbtn" type="button" data-reset>Hapus filter</button></div>`;
+    : `<div class="empty"><b>${esc(T.emptySearchTitle)}</b>${state.q ? `Tidak ada ${esc(T.noun)} dengan kata "${esc(state.q)}".` : `Tidak ada ${esc(T.noun)} untuk filter ini.`}<br><button class="linkbtn" type="button" data-reset>Hapus filter</button></div>`;
   $("#status").hidden = !active;
-  $("#status-text").textContent = `${list.length} dari ${total} produk`;
+  $("#status-text").textContent = `${list.length} dari ${total} ${T.noun}`;
+  document.dispatchEvent(new CustomEvent("lynk:render", { detail: { shown: list.length, total } }));
 }
 
 function resetFilters() {
@@ -449,6 +460,7 @@ function apply(data, live) {
   state.updated = data.updated_at ? new Date(data.updated_at) : null;
   for (const id of [...state.cart.keys()]) if (!byId(id)?.cart_ok) state.cart.delete(id);
   saveCart(); updateBadge();
+  document.dispatchEvent(new CustomEvent("lynk:data", { detail: { products: state.products, live } }));
   renderChips(); renderGrid(); renderPayments();
   const when = state.updated ? state.updated.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : "";
   setHTML("#foot", `© ${new Date().getFullYear()} ${esc(CONFIG.name)} · pembayaran oleh <a href="${esc(withUtm(profileUrl, "footer"))}" target="_blank" rel="noopener">lynk.id</a>${!live && when ? ` · katalog per ${esc(when)}` : ""}<br>Template oleh <a href="https://lynk.queenovatech.com/?utm_source=tema&utm_medium=footer" target="_blank" rel="noopener">lynk.queenovatech.com</a>`);
@@ -459,6 +471,7 @@ async function load() {
   $("#grid").innerHTML = `<div class="empty"><b>Produk belum bisa dimuat</b>Coba muat ulang, atau buka langsung <a href="${esc(profileUrl)}" target="_blank" rel="noopener">lynk.id/${esc(CONFIG.username)}</a>.</div>`;
 }
 
+window.LYNK = { esc, fmt, discount, priceText, withUtm, typeLabel, highlight, imgHTML, hash, norm, ICON, T, state, profileUrl, toast, share, refresh: () => renderGrid() };
 state.cart = loadCart();
 renderStatic();
 updateBadge();

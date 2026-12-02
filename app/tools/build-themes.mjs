@@ -26,7 +26,7 @@ const LABELS = {
   rpg: "Petualangan RPG", brutalis: "Brutalis", krayon: "Gambar Krayon", bioskop: "Bioskop", "koran-pagi": "Koran Pagi",
   "jeruk-segar": "Jeruk Segar", "es-krim": "Es Krim", "lab-sains": "Lab Sains", "musim-gugur": "Musim Gugur", "stadion": "Stadion", "memphis": "Memphis", "terrazzo": "Terrazzo", "laut-dalam": "Laut Dalam", "rumah-kaca": "Rumah Kaca", "matcha": "Matcha",
   "kereta-senja": "Kereta Senja", "kantor-pos": "Kantor Pos", "perpustakaan": "Perpustakaan", "buku-agenda": "Buku Agenda", "studio-keramik": "Studio Keramik", "kebun-teh": "Kebun Teh", "senja-kota": "Senja Kota", "tenun-ikat": "Tenun Ikat", "swatch": "Swatch", "soft-ui": "Soft UI",
-  "buku-ceria": "Buku Ceria"
+  "buku-ceria": "Buku Ceria", "papan-loker": "Papan Loker"
 };
 
 function generic(html) {

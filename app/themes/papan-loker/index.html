@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="id">
+<title>{{title}}</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="{{description}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/base.css">
+<style>
+/* Tema PAPAN LOKER — papan lowongan kerja: hero biru tua dengan pencarian besar & statistik,
+   filter lokasi/tipe/kategori, kartu lowongan (logo, gaji, batas lamaran), simpan lowongan,
+   detail lowongan dengan link langsung (#loker=ID). Data tetap dari produk lynk.id. */
+:root {
+  --bg: #E9EEF8; --page: #F5F7FC; --card: #FFFFFF; --ink: #0E1A33; --muted: #5B6680;
+  --accent: #2F54EB; --accent-ink: #FFFFFF; --accent-2: #0E9F6E; --on-accent-2: #FFFFFF;
+  --soft: #EDF1FD; --line: #E2E7F1; --price: #0E9F6E; --mark: #FFE58F;
+  --warn: #C2410C; --warn-bg: #FFF1E6; --closed: #8A93A8; --navy: #0B1B3F; --navy-2: #15306E;
+  --radius: 18px; --radius-img: 12px; --radius-btn: 12px; --page-radius: 28px; --bw: 1px;
+  --shadow: 0 1px 2px rgba(14,26,51,.05), 0 8px 24px -12px rgba(14,26,51,.14);
+  --f-head: "Plus Jakarta Sans", system-ui, sans-serif;
+  --f-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+body { background: var(--bg); font-size: 15px; }
+.page { overflow: hidden; padding-top: 0; }
+@media (min-width: 520px) { .page { width: min(760px, calc(100% - 40px)); padding-top: 0; } }
+.ic { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; margin: 0 -18px; padding: 18px 18px 26px; color: #fff; isolation: isolate;
+  background: radial-gradient(120% 90% at 100% 0%, #2B57D9 0%, transparent 55%), radial-gradient(90% 80% at 0% 100%, #0F7B6C 0%, transparent 55%), linear-gradient(160deg, var(--navy-2), var(--navy)); }
+@media (min-width: 520px) { .hero { margin: 0 -22px; padding: 22px 30px 34px; } }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 32px 32px; -webkit-mask-image: linear-gradient(#000, transparent 85%); mask-image: linear-gradient(#000, transparent 85%); }
+.bar { display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+.ava-wrap { position: relative; width: 46px; height: 46px; flex: none; }
+.ava { border: 2px solid rgba(255,255,255,.85); background: linear-gradient(135deg, #4C7BFF, #1BC5A0); color: #fff; font: 800 17px var(--f-head); }
+.ava-badge { display: none; }
+.brand-text { min-width: 0; display: grid; }
+.name { margin: 0; font: 800 17px/1.2 var(--f-head); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.role { font: 600 12.5px var(--f-body); color: rgba(255,255,255,.72); letter-spacing: 0; text-transform: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hi { display: none; }
+.round { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.1); color: #fff; backdrop-filter: blur(6px); }
+.round:hover { background: rgba(255,255,255,.18); }
+.headline { margin: 30px 0 0; font: 800 clamp(28px, 7.4vw, 40px)/1.12 var(--f-head); letter-spacing: -.02em; max-width: 17ch; }
+.headline em { font-style: normal; background: linear-gradient(90deg, #8FB3FF, #5EEAD4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.about { margin: 10px 0 0; max-width: 46ch; color: rgba(255,255,255,.78); font-size: 14.5px; font-weight: 500; }
+.socials { justify-content: flex-start; margin-top: 12px; }
+.socials a { width: 38px; height: 38px; background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.2); }
+.socials svg { width: 18px; height: 18px; }
+.search { margin-top: 20px; }
+.search input { height: 56px; padding-left: 50px; border: 0; border-radius: 14px; font-weight: 600; font-size: 15.5px; color: var(--ink);
+  box-shadow: 0 12px 30px -10px rgba(0,0,0,.45), 0 0 0 4px rgba(255,255,255,.08); }
+.search input:focus { box-shadow: 0 12px 30px -10px rgba(0,0,0,.45), 0 0 0 4px rgba(143,179,255,.55); }
+.search > svg { left: 18px; width: 20px; height: 20px; color: var(--accent); }
+.search .clear { right: 10px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.stat { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); }
+.stat b { display: block; font: 800 22px/1.1 var(--f-head); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: rgba(255,255,255,.72); font-weight: 600; }
+.popular { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; font-size: 12.5px; color: rgba(255,255,255,.7); font-weight: 600; }
+.popular button { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.06); color: #fff; border-radius: 999px; padding: 5px 11px; font: 600 12.5px var(--f-body); cursor: pointer; }
+.popular button:hover { background: rgba(255,255,255,.16); }
+
+/* ---------- Daftar & filter ---------- */
+#chips, #status { display: none !important; }
+.listhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 26px 0 12px; }
+.listhead h2 { margin: 0; font: 800 21px var(--f-head); letter-spacing: -.01em; }
+.count { font-size: 13px; color: var(--muted); font-weight: 600; }
+.count button { margin-left: 6px; border: 0; background: none; padding: 0; color: var(--accent); font: 700 13px var(--f-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.jf { display: grid; gap: 10px; }
+.types { display: flex; gap: 8px; overflow-x: auto; padding: 2px; margin: 0 -2px; scrollbar-width: none; }
+.types::-webkit-scrollbar { display: none; }
+.tchip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 700 13px var(--f-body); cursor: pointer; }
+.tchip:hover { border-color: #B9C6E8; }
+.tchip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tchip small { font-size: 11.5px; opacity: .6; font-weight: 700; }
+.tchip .ic { width: 15px; height: 15px; }
+.sels { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.sel { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
+.sel:focus-within { border-color: var(--accent); }
+.sel select { appearance: none; flex: 1; min-width: 0; border: 0; background: transparent; font: 700 13.5px var(--f-body); color: var(--ink); outline: none; cursor: pointer; padding-right: 18px; }
+.sel .chev { position: absolute; right: 10px; width: 15px; height: 15px; pointer-events: none; }
+
+.grid { grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+.grid > .card { min-height: 150px; flex-direction: row; gap: 12px; }
+.grid > .card .cimg { width: 56px; flex: none; aspect-ratio: 1; }
+.grid > .card .cbody { flex: 1; }
+
+/* ---------- Kartu lowongan ---------- */
+.job { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px 14px; padding: 16px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+  transition: border-color .2s, box-shadow .2s, transform .2s; animation: card-in .45s cubic-bezier(.2,.8,.3,1.05) both; animation-delay: calc(min(var(--i, 0), 8) * 50ms); }
+.job:hover { border-color: #BFCBEA; box-shadow: 0 1px 2px rgba(14,26,51,.05), 0 14px 30px -14px rgba(47,84,235,.35); transform: translateY(-2px); }
+.job:focus-within { border-color: var(--accent); }
+.logo { position: relative; width: 56px; height: 56px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; background: hsl(var(--h) 60% 94%); color: hsl(var(--h) 55% 34%); font: 800 19px var(--f-head); border: 1px solid var(--line); }
+.logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.jmain { min-width: 0; display: grid; gap: 6px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font: 800 10.5px/1.3 var(--f-body); letter-spacing: .05em; text-transform: uppercase; }
+.badge.new { background: #E6F7F0; color: #067A55; }
+.badge.urgent { background: #FFE9E9; color: #C92A2A; }
+.badge.top { background: #EEF0FF; color: #3730A3; }
+.jtitle { margin: 0; font: 800 16.5px/1.3 var(--f-head); letter-spacing: -.01em; }
+.jtitle button { all: unset; cursor: pointer; }
+.jtitle button::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.jtitle button:focus-visible { outline: none; }
+.jtitle button:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 2px; }
+.jco { margin: -2px 0 0; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+.meta li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; background: var(--soft); color: #34405C; font: 600 12.5px var(--f-body); }
+.meta .ic { width: 14px; height: 14px; color: var(--accent); }
+.sal { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; font: 800 14.5px var(--f-head); color: var(--accent-2); }
+.sal .ic { color: var(--accent-2); }
+.jex { margin: 0; font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.save { position: relative; z-index: 1; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; transition: color .2s, background .2s, transform .15s; }
+.save:hover { color: var(--accent); border-color: #BFCBEA; }
+.save:active { transform: scale(.9); }
+.save[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.save[aria-pressed="true"] .ic path { fill: currentColor; }
+.save .ic { width: 18px; height: 18px; }
+.jfoot { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.due { display: inline-flex; align-items: center; gap: 6px; font: 700 12.5px var(--f-body); color: var(--muted); }
+.due.soon { color: var(--warn); }
+.due.shut { color: var(--closed); }
+.fee { font: 700 12.5px var(--f-body); color: var(--muted); }
+.fee b { color: var(--ink); }
+.apply { position: relative; z-index: 1; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: #fff; text-decoration: none; font: 800 14px var(--f-body); transition: filter .2s, transform .15s; }
+.apply:hover { filter: brightness(1.1); }
+.apply:active { transform: scale(.97); }
+.apply .ic { width: 16px; height: 16px; }
+.apply.off { background: #E7EAF1; color: var(--closed); pointer-events: none; }
+.job.closed { background: #FAFBFD; }
+.job.closed .jtitle, .job.closed .logo { opacity: .6; }
+@media (max-width: 480px) {
+  /* HP: logo + judul di baris atas, info lain memakai lebar penuh */
+  .job { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px; align-items: start; }
+  .jmain { display: contents; }
+  .job .logo { grid-column: 1; grid-row: 1 / span 2; }
+  .job .save { grid-column: 3; grid-row: 1 / span 2; }
+  .badges, .jtitle, .jco { grid-column: 2; }
+  .meta, .sal, .jex { grid-column: 1 / -1; }
+  .meta { margin-top: 8px; }
+  .logo { width: 48px; height: 48px; border-radius: 12px; font-size: 16px; }
+  .jtitle { font-size: 15.5px; }
+}
+.empty { background: var(--card); border: 1px dashed #C5CEE0; }
+.empty b { font-size: 18px; }
+
+/* ---------- Bagian lain ---------- */
+.sec-title { justify-content: flex-start; margin: 40px 0 14px; font: 800 21px var(--f-head); letter-spacing: -.01em; text-align: left; }
+.sec-title .ic { width: 22px; height: 22px; color: var(--accent); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 13.5px; color: var(--muted); }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 10px; border-radius: 9px; background: var(--soft); color: var(--accent); font: 800 14px var(--f-head); }
+.steps b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 14.5px; }
+.cta { border: 1px solid var(--line); background: var(--card); color: var(--ink); font-weight: 700; box-shadow: var(--shadow); }
+.cta:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.links { gap: 10px; }
+.lrow { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.tick { background: var(--soft); color: var(--accent); }
+.paywrap { margin-top: 12px; }
+.paycard { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.pm { background: var(--soft); }
+.faq details { border: 1px solid var(--line); box-shadow: var(--shadow); }
+.faq summary::after { background: var(--soft); color: var(--accent); }
+.safe { display: flex; gap: 12px; margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: #FFF8E6; border: 1px solid #F6E0A8; font-size: 13.5px; color: #6B4E08; }
+.safe .ic { width: 22px; height: 22px; color: #C08A00; margin-top: 1px; }
+.safe b { color: #4A3604; }
+.sign b { font: 800 19px/1.3 var(--f-head); }
+.sign svg { width: 40px; color: var(--accent); }
+
+/* ---------- Detail lowongan ---------- */
+.jd-scrim { position: fixed; inset: 0; z-index: 44; background: rgba(9,17,36,.55); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.jd-scrim.open { opacity: 1; pointer-events: auto; }
+.jd { position: fixed; z-index: 45; left: 50%; bottom: 0; width: min(640px, 100%); max-height: 92vh; display: flex; flex-direction: column; background: var(--page); border-radius: 24px 24px 0 0;
+  transform: translate(-50%, 104%); visibility: hidden; transition: transform .32s cubic-bezier(.2,.8,.3,1), visibility 0s .32s; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.jd.open { transform: translate(-50%, 0); visibility: visible; transition: transform .32s cubic-bezier(.2,.8,.3,1); }
+@media (min-width: 700px) {
+  .jd { bottom: auto; top: 50%; max-height: min(88vh, 860px); border-radius: 24px; transform: translate(-50%, -46%) scale(.97); opacity: 0; transition: transform .25s, opacity .2s, visibility 0s .25s; }
+  .jd.open { transform: translate(-50%, -50%); opacity: 1; transition: transform .25s, opacity .2s; }
+}
+.jd-head { display: grid; grid-template-columns: 56px minmax(0, 1fr) 40px; gap: 14px; align-items: center; padding: 20px 20px 16px; border-bottom: 1px solid var(--line); background: var(--card); border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.jd-head h2 { margin: 0; font: 800 19px/1.25 var(--f-head); letter-spacing: -.01em; }
+.jd-head p { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.jd-x { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.jd-x svg { width: 18px; height: 18px; }
+.jd-body { overflow-y: auto; padding: 18px 20px 8px; overscroll-behavior: contain; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 18px; }
+.fact { padding: 11px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.fact dt { display: flex; align-items: center; gap: 6px; font: 700 11.5px var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.fact dt .ic { width: 14px; height: 14px; color: var(--accent); }
+.fact dd { margin: 3px 0 0; font: 700 14px/1.35 var(--f-body); color: var(--ink); }
+.fact.money dd { color: var(--accent-2); }
+.fact.soon dd { color: var(--warn); }
+.poster { display: block; margin: 0 0 18px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+.poster img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: #fff; }
+.desc { font-size: 14.5px; color: #2A3550; }
+.desc h4 { margin: 18px 0 6px; font: 800 15px var(--f-head); color: var(--ink); }
+.desc h4:first-child { margin-top: 0; }
+.desc p { margin: 0 0 10px; }
+.desc ul { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.desc li { position: relative; padding-left: 22px; }
+.desc li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 8px; height: 8px; border-radius: 3px; background: var(--accent); opacity: .8; }
+.desc .none { color: var(--muted); }
+.jd-foot { display: flex; gap: 8px; padding: 14px 20px 18px; border-top: 1px solid var(--line); background: var(--card); }
+.jd-foot .save, .jd-foot .ghostbtn { flex: none; width: 48px; height: 48px; border-radius: 14px; }
+.ghostbtn { display: grid; place-items: center; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.ghostbtn svg { width: 19px; height: 19px; }
+.jd-foot .apply { flex: 1; justify-content: center; min-height: 48px; font-size: 15px; border-radius: 14px; margin: 0; }
+.toast { border: 1px solid var(--line); }
+
+.fab, #cart-top { display: none !important; }
+</style>
+
+<main class="page" id="top">
+  <header class="hero">
+    <div class="bar">
+      <div class="brand">
+        <div class="ava-wrap"><div class="ava" id="ava"></div><span class="ava-badge" id="ava-badge"></span></div>
+        <div class="brand-text"><span class="hi" id="hi"></span><h1 class="name" id="name"></h1><span class="role" id="role"></span></div>
+      </div>
+      <div class="top-actions">
+        <button class="round" type="button" id="share" aria-label="Bagikan halaman ini"></button>
+        <button class="round" type="button" id="cart-top" aria-label="Buka keranjang" hidden><span id="cart-top-icon"></span><span class="bubble" id="bubble-top" hidden>0</span></button>
+      </div>
+    </div>
+    <p class="headline" id="headline"></p>
+    <p class="about" id="about"></p>
+    <nav class="socials" id="socials" aria-label="Sosial media" hidden></nav>
+    <div class="search" role="search">
+      <span id="search-icon"></span>
+      <input id="q" type="search" placeholder="Posisi, perusahaan, atau kota…" autocomplete="off" aria-label="Cari lowongan">
+      <button class="clear" type="button" id="q-clear" aria-label="Hapus pencarian" hidden></button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat"><b id="st-open">–</b><span>Lowongan aktif</span></div>
+      <div class="stat"><b id="st-co">–</b><span>Perusahaan</span></div>
+      <div class="stat"><b id="st-loc">–</b><span>Kota</span></div>
+    </div>
+    <div class="popular" id="popular" hidden></div>
+  </header>
+
+  <div class="listhead" id="produk">
+    <h2>Lowongan terbaru</h2>
+    <span class="count" id="jcount" aria-live="polite"></span>
+  </div>
+  <div class="jf" id="jf"></div>
+  <div class="chips" id="chips"></div>
+  <div class="status" id="status" hidden><span id="status-text"></span><button class="linkbtn" type="button" id="reset">Hapus filter</button></div>
+  <div class="grid" id="grid"></div>
+  <a class="cta" id="all-link" target="_blank" rel="noopener">Lihat semua di lynk.id <span id="ext-icon"></span></a>
+
+  <h2 class="sec-title" id="cara-melamar"><span id="bag-icon"></span>Cara melamar</h2>
+  <ol class="steps">
+    <li><b>Pilih lowongan</b>Cari posisi yang cocok, lalu buka detailnya.</li>
+    <li><b>Tekan Lamar</b>Kamu dibawa ke halaman lynk.id lowongan tersebut.</li>
+    <li><b>Isi data</b>Lengkapi nama, email, dan data lain yang diminta.</li>
+    <li><b>Cek email</b>Info lanjutan dikirim ke email yang kamu isi.</li>
+  </ol>
+
+  <h2 class="sec-title">Link penting</h2>
+  <div class="links" id="links"></div>
+
+  <div class="paywrap" id="paywrap" hidden>
+    <h2 class="sec-title" id="cara-bayar">Cara bayar</h2>
+    <div class="paycard">
+      <p>Beberapa lowongan memiliki biaya. Tekan <b>Lamar</b>, pilih cara bayar di lynk.id, dan info lanjutan langsung muncul serta dikirim ke email kamu.</p>
+      <div id="pay-groups"></div>
+      <p class="fine" id="pay-note"></p>
+    </div>
+  </div>
+
+  <h2 class="sec-title" id="tanya-jawab">Tanya jawab</h2>
+  <div class="faq">
+    <details><summary>Bagaimana cara melamar?</summary><p>Buka lowongan yang kamu minati, lalu tekan "Lamar". Kamu akan dibawa ke halaman lynk.id untuk mengisi data. Info lanjutan dikirim ke email yang kamu isi.</p></details>
+    <details><summary>Apakah data saya aman?</summary><p>Data diisi dan diproses di lynk.id. Halaman ini tidak meminta atau menyimpan data pribadi kamu.</p></details>
+    <details><summary>Lowongan yang sudah ditutup?</summary><p>Lowongan yang melewati batas lamaran atau sudah penuh ditandai "Ditutup" dan dipindah ke bawah daftar.</p></details>
+    <details><summary>Bisa menyimpan lowongan?</summary><p>Bisa. Tekan ikon simpan di kartu lowongan. Lowongan tersimpan bisa dilihat lewat filter "Tersimpan" di perangkat yang sama.</p></details>
+  </div>
+  <div class="safe">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="M12 8v5M12 16.5v.01"/></svg>
+    <span><b>Tips aman melamar.</b> Perusahaan resmi tidak meminta uang untuk wawancara, seragam, pelatihan, atau tiket perjalanan. Kalau ada yang meminta, jangan transfer dan laporkan ke kami.</span>
+  </div>
+
+  <div class="sign">
+    <span id="sign-motif"></span>
+    <b id="sign-text"></b>
+    <small id="foot"></small>
+  </div>
+</main>
+
+<div class="jd-scrim" id="jd-scrim"></div>
+<section class="jd" id="jd" role="dialog" aria-modal="true" aria-labelledby="jd-title">
+  <div class="jd-head">
+    <div class="logo" id="jd-logo"></div>
+    <div><h2 id="jd-title"></h2><p id="jd-co"></p></div>
+    <button class="jd-x" type="button" id="jd-close" aria-label="Tutup detail lowongan"></button>
+  </div>
+  <div class="jd-body" id="jd-body"></div>
+  <div class="jd-foot" id="jd-foot"></div>
+</section>
+
+<button class="fab" type="button" id="fab" aria-haspopup="dialog" hidden><span id="fab-icon"></span>Keranjang <span class="bubble" id="bubble-fab">0</span></button>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="grab"></div>
+  <div class="shead"><h2 id="sheet-title">Keranjang</h2><button class="round" type="button" id="sheet-close" aria-label="Tutup keranjang"></button></div>
+  <div class="slist" id="slist"></div>
+  <div class="sfoot" id="sfoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* PENGATURAN — edit bagian ini saja. Lowongan diambil otomatis dari produk lynk.id.
+
+   CARA MENULIS LOWONGAN DI LYNK.ID
+   Nama produk :  Posisi — Perusahaan — Kota
+                  contoh: "Admin Gudang — PT Sinar Jaya — Semarang"
+                  (pemisah boleh — – - | · @, perusahaan & kota boleh dikosongkan)
+   Deskripsi   :  baris "Kunci: isi" di bawah ini dibaca otomatis (semua opsional):
+                  Lokasi: Semarang
+                  Tipe: Full-time            (Full-time, Part-time, Kontrak, Magang, Freelance)
+                  Sistem kerja: Hybrid       (WFO, Hybrid, Remote)
+                  Gaji: Rp4–5 juta
+                  Pendidikan: SMA/SMK
+                  Pengalaman: 1 tahun
+                  Kategori: Gudang & Logistik
+                  Dibuka: 1 Des 2026         (label "Baru" selama 7 hari)
+                  Batas: 20 Des 2026         (hitung mundur & otomatis "Ditutup")
+                  Baris lain jadi isi detail. Baris berakhiran ":" jadi judul,
+                  baris diawali "-" atau "•" jadi daftar poin.
+   Gambar produk = logo perusahaan atau poster lowongan.
+   Produk "habis" di lynk.id = lowongan ditutup. Kata "urgent"/"segera" di nama = label Segera. */
+window.CONFIG = {
+  username: "ivansetiadi",
+  hi: "",
+  name: "Ivan Setiadi",
+  role: "Info Lowongan Kerja",
+  headline: "Temukan kerja yang pas, <em>lebih cepat.</em>",
+  about: "Lowongan pilihan yang diperbarui rutin. Cari, simpan, lalu lamar dalam beberapa langkah.",
+  avatar: "",
+  socials: [],  // type: instagram, tiktok, youtube, whatsapp, email, link
+  links: [
+    { title: "Semua lowongan di lynk.id", note: "Daftar lengkap", href: "lynk" },
+    { title: "Cara melamar", note: "4 langkah singkat", href: "#cara-melamar" },
+    { title: "Tanya jawab", note: "Jawaban cepat sebelum melamar", href: "#tanya-jawab" }
+  ],
+  signoff: "Semoga lancar dan segera dapat kerja!",
+  motif: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12.5h18"/></svg>',
+  text: {
+    noun: "lowongan", emptySearchTitle: "Belum ada yang cocok", soldOverlay: "Ditutup", soldButton: "Ditutup",
+    copied: "Link disalin"
+  },
+  api: { catalog: "/api/catalog", cart: "/api/cart" },
+  snapshot: "snapshot.json",
+  utm: { utm_source: "website", utm_medium: "landing", utm_campaign: "tema-papan-loker" }
+};
+</script>
+{{config}}
+<script src="/app.js?v={{v}}"></script>
+<script>
+/* Tampilan lowongan: membaca nama & deskripsi produk lynk.id menjadi data lowongan. */
+(() => {
+  const C = window.CONFIG;
+  const S = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  const I = {
+    pin: `<svg class="ic" viewBox="0 0 24 24" ${S}><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
+    case: `<svg class="ic" viewBox="0 0 24 24" ${S}><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7M3 12.5h18"/></svg>`,
+    home: `<svg class="ic" viewBox="0 0 24 24" ${S}><path d="M4 11.5 12 5l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>`,
+    cap: `<svg class="ic" viewBox="0 0 24 24" ${S}><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/></svg>`,
+    star: `<svg class="ic" viewBox="0 0 24 24" ${S}><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>`,
+    money: `<svg class="ic" viewBox="0 0 24 24" ${S}><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>`,
+    clock: `<svg class="ic" viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+    tag: `<svg class="ic" viewBox="0 0 24 24" ${S}><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>`,
+    mark: `<svg class="ic" viewBox="0 0 24 24" ${S}><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>`,
+    arrow: `<svg class="ic" viewBox="0 0 24 24" ${S}><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+    share: `<svg viewBox="0 0 24 24" ${S}><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>`,
+    ext: `<svg viewBox="0 0 24 24" ${S}><path d="M7 17 17 7M8 7h9v9"/></svg>`,
+    x: `<svg viewBox="0 0 24 24" ${S}><path d="M6 6l12 12M18 6 6 18"/></svg>`,
+    chev: `<svg class="chev" viewBox="0 0 24 24" ${S}><path d="m6 9 6 6 6-6"/></svg>`,
+    sort: `<svg class="ic" viewBox="0 0 24 24" ${S}><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg>`
+  };
+
+  /* ---------- Membaca data lowongan ---------- */
+  const KEY = {
+    lokasi: "loc", kota: "loc", penempatan: "loc", location: "loc", domisili: "loc",
+    tipe: "type", "tipe kerja": "type", "jenis kerja": "type", "jenis pekerjaan": "type", "status kerja": "type", type: "type",
+    "sistem kerja": "mode", "model kerja": "mode", "lokasi kerja": "mode",
+    gaji: "salary", salary: "salary", upah: "salary", "kisaran gaji": "salary",
+    pendidikan: "edu", "min. pendidikan": "edu", "minimal pendidikan": "edu", "pendidikan minimal": "edu", "pendidikan terakhir": "edu",
+    pengalaman: "exp", "pengalaman kerja": "exp", "min. pengalaman": "exp",
+    kategori: "cat", bidang: "cat", industri: "cat", divisi: "cat",
+    perusahaan: "company", company: "company", "nama perusahaan": "company",
+    batas: "deadline", "batas lamaran": "deadline", "batas akhir": "deadline", deadline: "deadline", ditutup: "deadline", "tutup": "deadline",
+    dibuka: "posted", tayang: "posted", diposting: "posted", "tanggal posting": "posted"
+  };
+  const TYPES = [
+    ["Full-time", /full[\s-]?time|penuh waktu|karyawan tetap|\bpkwtt\b/i],
+    ["Part-time", /part[\s-]?time|paruh waktu/i],
+    ["Kontrak", /kontrak|contract|\bpkwt\b/i],
+    ["Magang", /magang|intern(ship)?\b/i],
+    ["Freelance", /freelance|pekerja lepas/i]
+  ];
+  const MODES = [["Remote", /remote|\bwfh\b|kerja dari rumah/i], ["Hybrid", /hybrid/i], ["WFO", /\bwfo\b|on[\s-]?site/i]];
+  const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, may: 4, jun: 5, jul: 6, agu: 7, ags: 7, aug: 7, sep: 8, okt: 9, oct: 9, nov: 10, des: 11, dec: 11 };
+  const DAY = 864e5;
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+
+  function parseDate(s) {
+    if (!s) return null;
+    const t = s.toLowerCase();
+    let m = t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return new Date(+m[1], m[2] - 1, +m[3]);
+    m = t.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/);
+    if (m) return new Date(m[3].length === 2 ? 2000 + +m[3] : +m[3], m[2] - 1, +m[1]);
+    m = t.match(/(\d{1,2})\s+([a-z]{3})[a-z]*\.?\s*(\d{4})?/);
+    if (m && m[2] in MONTHS) {
+      const now = today();
+      let d = new Date(m[3] ? +m[3] : now.getFullYear(), MONTHS[m[2]], +m[1]);
+      if (!m[3] && now - d > 60 * DAY) d = new Date(now.getFullYear() + 1, MONTHS[m[2]], +m[1]);
+      return d;
+    }
+    return null;
+  }
+  function salaryNum(s) {
+    if (!s) return 0;
+    const t = s.toLowerCase().replace(/rp\.?/g, "");
+    const unit = /juta|jt\b/.test(t) ? 1e6 : /ribu|rb\b|\dk\b/.test(t) ? 1e3 : 1;
+    const nums = [...t.matchAll(/\d+(?:[.,]\d+)*/g)].map((m) => {
+      let n = m[0];
+      n = /^\d{1,3}([.,]\d{3})+$/.test(n) ? n.replace(/[.,]/g, "") : n.replace(",", ".");
+      return parseFloat(n) || 0;
+    });
+    if (!nums.length) return 0;
+    const v = Math.max(...nums);
+    return v < 1000 ? v * unit : v;
+  }
+  const classify = (text, list) => { for (const [label, re] of list) if (re.test(text)) return label; return ""; };
+  const tidy = (s) => String(s || "").replace(/\s+/g, " ").trim();
+
+  const cache = new Map();
+  function job(p) {
+    if (cache.has(p.id)) return cache.get(p.id);
+    const f = {}, body = [];
+    for (const raw of String(p.description || "").split(/\r?\n/)) {
+      const line = raw.trim();
+      const m = line.match(/^([A-Za-z][A-Za-z .\/]{1,28}?)\s*:\s*(.+)$/);
+      const k = m && KEY[m[1].toLowerCase().replace(/\s+/g, " ").trim()];
+      if (k && !f[k]) f[k] = tidy(m[2]);
+      else body.push(raw);
+    }
+    const parts = String(p.name || "").split(/\s+[—–|·@-]\s+/).map(tidy).filter(Boolean);
+    const urgent = /\b(urgent|segera|cepat)\b/i.test(p.name);
+    const raw0 = parts[0] || tidy(p.name);
+    const title = tidy(raw0.replace(/^(urgent|dibutuhkan segera|segera)\b[\s:!,-]*/i, "")) || raw0;
+    const company = f.company || parts[1] || "";
+    const loc = f.loc || parts[2] || "";
+    const hay = `${p.name} ${p.description || ""}`;
+    const type = (f.type && classify(f.type, TYPES)) || f.type || classify(hay, TYPES);
+    const mode = (f.mode && classify(f.mode, MODES)) || f.mode || classify(hay, MODES);
+    const due = parseDate(f.deadline), posted = parseDate(f.posted);
+    const left = due ? Math.round((due - today()) / DAY) : null;
+    const closed = p.in_stock === false || (left !== null && left < 0);
+    const j = {
+      p, title, company, loc, type, mode, cat: f.cat || "", salary: f.salary || "", edu: f.edu || "", exp: f.exp || "",
+      due, left, closed, salaryNum: salaryNum(f.salary),
+      fresh: !!posted && (today() - posted) / DAY <= 7 && posted <= today(),
+      urgent,
+      body: body.join("\n").trim()
+    };
+    cache.set(p.id, j);
+    return j;
+  }
+  const fmtDate = (d) => d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
+  function dueInfo(j) {
+    if (j.closed) return { cls: "shut", text: "Ditutup" };
+    if (j.left === null) return { cls: "", text: "Dibuka sampai terisi" };
+    if (j.left === 0) return { cls: "soon", text: "Ditutup hari ini" };
+    if (j.left <= 7) return { cls: "soon", text: `Ditutup ${j.left} hari lagi` };
+    return { cls: "", text: `Batas ${fmtDate(j.due)}` };
+  }
+  const initials = (s) => tidy(s).replace(/^(pt|cv|ud|tbk)\.?\s+/i, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase() || "?";
+
+  /* ---------- Simpanan lowongan (per perangkat) ---------- */
+  const SAVE_KEY = `loker-simpan-${C.username}`;
+  let saved = new Set();
+  try { saved = new Set(JSON.parse(localStorage.getItem(SAVE_KEY) || "[]")); } catch { /* abaikan */ }
+  const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch { /* abaikan */ } };
+
+  /* ---------- Filter tema ---------- */
+  const F = { type: "all", loc: "all", cat: "all", saved: false, sort: "rec" };
+  const filterActive = () => F.type !== "all" || F.loc !== "all" || F.cat !== "all" || F.saved;
+  C.filter = (p) => {
+    const j = job(p);
+    if (F.saved && !saved.has(p.id)) return false;
+    if (F.type !== "all" && j.type !== F.type && j.mode !== F.type) return false;
+    if (F.loc !== "all" && j.loc !== F.loc) return false;
+    if (F.cat !== "all" && j.cat !== F.cat) return false;
+    return true;
+  };
+  C.order = (list) => {
+    const by = {
+      due: (a, b) => (a.left ?? 9999) - (b.left ?? 9999),
+      sal: (a, b) => b.salaryNum - a.salaryNum,
+      az: (a, b) => a.title.localeCompare(b.title, "id")
+    }[F.sort];
+    const js = list.map((p, i) => ({ p, j: job(p), i }));
+    js.sort((a, b) => (a.j.closed - b.j.closed) || (by ? by(a.j, b.j) : 0) || a.i - b.i);
+    return js.map((x) => x.p);
+  };
+
+  /* ---------- Kartu ---------- */
+  function logoHTML(j) {
+    const h = window.LYNK ? window.LYNK.hash(j.company || j.title) % 360 : 220;
+    const src = j.p.image || j.p.image_local;
+    const local = j.p.image && j.p.image_local ? j.p.image_local : "";
+    const E = window.LYNK.esc;
+    return { h, html: `${E(initials(j.company || j.title))}${src ? `<img src="${E(src)}" alt="" loading="lazy" decoding="async" data-local="${E(local)}">` : ""}` };
+  }
+  function metaList(j, hl) {
+    return [[j.loc, I.pin], [j.type, I.case], [j.mode, I.home], [j.edu, I.cap], [j.exp, I.star]]
+      .filter(([v]) => v).map(([v, ic]) => `<li>${ic}${hl(v)}</li>`).join("");
+  }
+  function excerpt(j) {
+    const line = j.body.split(/\r?\n/).map((s) => s.trim().replace(/^[-•*·✓✔]\s*/, "")).find((s) => s && !/:$/.test(s));
+    return line || "";
+  }
+  function feeHTML(p) {
+    const L = window.LYNK;
+    if (p.price_type === "pay_as_you_wish" || (p.price != null && p.price > 0)) return `<span class="fee">Biaya <b>${L.esc(L.priceText(p))}</b></span>`;
+    return "";
+  }
+  C.card = (p, ctx) => {
+    const L = window.LYNK, E = L.esc, j = job(p), hl = (s) => L.highlight(s, ctx.ws);
+    const lg = logoHTML(j), d = dueInfo(j), isSaved = saved.has(p.id);
+    const badges = [
+      j.urgent && !j.closed ? `<span class="badge urgent">Segera</span>` : "",
+      j.fresh && !j.closed ? `<span class="badge new">Baru</span>` : ""
+    ].join("");
+    const ex = !metaList(j, hl) && !j.salary ? excerpt(j) : "";
+    return `
+    <article class="job${j.closed ? " closed" : ""}" style="--i:${ctx.i}">
+      <div class="logo" style="--h:${lg.h}">${lg.html}</div>
+      <div class="jmain">
+        ${badges ? `<div class="badges">${badges}</div>` : ""}
+        <h3 class="jtitle"><button type="button" data-open="${E(p.id)}">${hl(j.title)}</button></h3>
+        ${j.company || j.cat ? `<p class="jco">${j.company ? hl(j.company) : ""}${j.company && j.cat ? " · " : ""}${j.cat ? E(j.cat) : ""}</p>` : ""}
+        ${metaList(j, hl) ? `<ul class="meta">${metaList(j, hl)}</ul>` : ""}
+        ${j.salary ? `<p class="sal">${I.money}${E(j.salary)}</p>` : ""}
+        ${ex ? `<p class="jex">${hl(ex)}</p>` : ""}
+      </div>
+      <button class="save" type="button" data-save="${E(p.id)}" aria-pressed="${isSaved}" aria-label="${isSaved ? "Hapus dari simpanan" : "Simpan lowongan"}: ${E(j.title)}">${I.mark}</button>
+      <div class="jfoot">
+        <span class="due ${d.cls}">${I.clock}${E(d.text)}</span>
+        ${feeHTML(p)}
+        ${j.closed ? `<span class="apply off">Ditutup</span>`
+          : `<a class="apply" href="${E(L.withUtm(p.checkout_url, p.id))}" target="_blank" rel="noopener">Lamar ${I.arrow}</a>`}
+      </div>
+    </article>`;
+  };
+
+  /* ---------- Bilah filter ---------- */
+  const $ = (s) => document.querySelector(s);
+  let products = [];
+  const uniq = (arr) => [...new Set(arr.filter(Boolean))].sort((a, b) => a.localeCompare(b, "id"));
+  const countBy = (arr) => arr.reduce((m, v) => (v && m.set(v, (m.get(v) || 0) + 1), m), new Map());
+
+  function renderFilters() {
+    const E = window.LYNK.esc;
+    const open = products.map(job).filter((j) => !j.closed);
+    const all = products.map(job);
+    const typeCounts = countBy(all.flatMap((j) => [j.type, j.mode]));
+    const typeOrder = ["Full-time", "Part-time", "Kontrak", "Magang", "Freelance", "Remote", "Hybrid", "WFO"];
+    const types = [...typeCounts.keys()].sort((a, b) => (typeOrder.indexOf(a) + 99) % 99 - (typeOrder.indexOf(b) + 99) % 99);
+    const locs = uniq(all.map((j) => j.loc)), cats = uniq(all.map((j) => j.cat));
+    const chip = (val, label, n) => `<button class="tchip" type="button" data-type="${E(val)}" aria-pressed="${F.type === val && !F.saved}">${E(label)}${n != null ? ` <small>${n}</small>` : ""}</button>`;
+    const sel = (id, icon, label, opts, cur) => `<label class="sel">${icon}<select id="${id}" aria-label="${label}">${opts.map(([v, l]) => `<option value="${E(v)}"${cur === v ? " selected" : ""}>${E(l)}</option>`).join("")}</select>${I.chev}</label>`;
+    $("#jf").innerHTML = `
+      <div class="types" role="group" aria-label="Tipe pekerjaan">
+        ${chip("all", "Semua", all.length)}
+        ${types.map((t) => chip(t, t, typeCounts.get(t))).join("")}
+        <button class="tchip" type="button" data-saved aria-pressed="${F.saved}">${I.mark}Tersimpan <small id="saved-n">${saved.size}</small></button>
+      </div>
+      <div class="sels">
+        ${locs.length > 1 ? sel("f-loc", I.pin, "Lokasi", [["all", "Semua lokasi"], ...locs.map((l) => [l, l])], F.loc) : ""}
+        ${cats.length > 1 ? sel("f-cat", I.tag, "Kategori", [["all", "Semua kategori"], ...cats.map((c) => [c, c])], F.cat) : ""}
+        ${sel("f-sort", I.sort, "Urutkan", [["rec", "Terbaru"], ["due", "Batas terdekat"], ["sal", "Gaji tertinggi"], ["az", "Nama A–Z"]], F.sort)}
+      </div>`;
+    $("#st-open").textContent = open.length;
+    $("#st-co").textContent = uniq(open.map((j) => j.company)).length || "–";
+    $("#st-loc").textContent = uniq(open.map((j) => j.loc)).length || "–";
+    const top = [...countBy(open.map((j) => j.loc))].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([l]) => l);
+    $("#popular").hidden = top.length < 2;
+    $("#popular").innerHTML = `Populer: ${top.map((l) => `<button type="button" data-city="${E(l)}">${E(l)}</button>`).join("")}`;
+    $("#paywrap").hidden = !products.some((p) => p.price > 0 || p.price_type === "pay_as_you_wish");
+  }
+  const refresh = () => { renderFilters(); window.LYNK.refresh(); };
+
+  document.addEventListener("lynk:data", (e) => { cache.clear(); products = e.detail.products; renderFilters(); openFromHash(); });
+  document.addEventListener("lynk:render", (e) => {
+    const { shown, total } = e.detail, q = $("#q").value.trim();
+    const active = filterActive() || q;
+    $("#jcount").innerHTML = `${shown}${active ? ` dari ${total}` : ""} lowongan${active ? `<button type="button" data-clear>Hapus filter</button>` : ""}`;
+  });
+  function clearAll() {
+    Object.assign(F, { type: "all", loc: "all", cat: "all", saved: false });
+    const q = $("#q"); if (q.value) { q.value = ""; q.dispatchEvent(new Event("input")); }
+    refresh();
+  }
+  $("#jf").addEventListener("click", (e) => {
+    const b = e.target.closest(".tchip"); if (!b) return;
+    if (b.dataset.saved !== undefined) { F.saved = !F.saved; if (F.saved) F.type = "all"; }
+    else { F.type = b.dataset.type; F.saved = false; }
+    refresh();
+  });
+  $("#jf").addEventListener("change", (e) => {
+    const m = { "f-loc": "loc", "f-cat": "cat", "f-sort": "sort" }[e.target.id];
+    if (m) { F[m] = e.target.value; window.LYNK.refresh(); }
+  });
+  $("#popular").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-city]"); if (!b) return;
+    F.loc = b.dataset.city; refresh();
+    $("#produk").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-clear]")) clearAll();
+    else if (e.target.closest("[data-reset]")) Object.assign(F, { type: "all", loc: "all", cat: "all", saved: false }), renderFilters();
+  }, true);
+
+  /* ---------- Simpan ---------- */
+  function toggleSave(id) {
+    const j = cache.get(id); if (!j) return;
+    if (saved.has(id)) { saved.delete(id); window.LYNK.toast("Dihapus dari simpanan"); }
+    else { saved.add(id); window.LYNK.toast(`Disimpan: ${j.title}`); }
+    persist();
+    for (const b of document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`)) {
+      b.setAttribute("aria-pressed", String(saved.has(id)));
+      b.setAttribute("aria-label", `${saved.has(id) ? "Hapus dari simpanan" : "Simpan lowongan"}: ${j.title}`);
+    }
+    const n = $("#saved-n"); if (n) n.textContent = saved.size;
+    if (F.saved) window.LYNK.refresh();
+  }
+
+  /* ---------- Detail lowongan ---------- */
+  const jd = $("#jd"), scrim = $("#jd-scrim");
+  let current = null, lastFocus = null;
+  function bodyHTML(text) {
+    const E = window.LYNK.esc;
+    if (!text) return `<p class="none">Detail lengkap ada di halaman lynk.id lowongan ini.</p>`;
+    let out = "", list = [];
+    const flush = () => { if (list.length) { out += `<ul>${list.map((t) => `<li>${E(t)}</li>`).join("")}</ul>`; list = []; } };
+    for (const raw of text.split(/\r?\n/)) {
+      const s = raw.trim();
+      if (!s) { flush(); continue; }
+      const b = s.match(/^(?:[-•*·✓✔▪►]|\d{1,2}[.)])\s+(.*)$/);
+      if (b) { list.push(b[1]); continue; }
+      flush();
+      if (/:$/.test(s) && s.length <= 60) out += `<h4>${E(s.slice(0, -1))}</h4>`;
+      else out += `<p>${E(s)}</p>`;
+    }
+    flush();
+    return out;
+  }
+  function openJob(id, push = true) {
+    const j = cache.get(id); if (!j) return;
+    const L = window.LYNK, E = L.esc, p = j.p, d = dueInfo(j), lg = logoHTML(j);
+    current = id; lastFocus = document.activeElement;
+    $("#jd-logo").style.setProperty("--h", lg.h);
+    $("#jd-logo").innerHTML = lg.html;
+    $("#jd-title").textContent = j.title;
+    $("#jd-co").textContent = [j.company, j.cat].filter(Boolean).join(" · ");
+    const facts = [
+      ["Lokasi", j.loc, I.pin], ["Tipe", [j.type, j.mode].filter(Boolean).join(" · "), I.case], ["Gaji", j.salary, I.money, "money"],
+      ["Pendidikan", j.edu, I.cap], ["Pengalaman", j.exp, I.star],
+      ["Batas lamaran", j.due ? `${j.due.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}${j.closed ? "" : j.left <= 7 ? ` (${j.left === 0 ? "hari ini" : j.left + " hari lagi"})` : ""}` : (j.closed ? "Ditutup" : ""), I.clock, d.cls === "soon" ? "soon" : ""],
+      ["Biaya", p.price > 0 || p.price_type === "pay_as_you_wish" ? L.priceText(p) : "", I.tag]
+    ].filter((f) => f[1]);
+    const img = p.image || p.image_local;
+    $("#jd-body").innerHTML = `
+      ${facts.length ? `<dl class="facts">${facts.map(([k, v, ic, cls]) => `<div class="fact ${cls || ""}"><dt>${ic}${k}</dt><dd>${E(v)}</dd></div>`).join("")}</dl>` : ""}
+      ${img ? `<a class="poster" href="${E(img)}" target="_blank" rel="noopener" aria-label="Buka gambar lowongan ukuran penuh"><img src="${E(img)}" alt="Gambar lowongan ${E(j.title)}" loading="lazy" data-local="${E(p.image && p.image_local ? p.image_local : "")}"></a>` : ""}
+      <div class="desc">${bodyHTML(j.body)}</div>`;
+    $("#jd-foot").innerHTML = `
+      <button class="save" type="button" data-save="${E(id)}" aria-pressed="${saved.has(id)}" aria-label="${saved.has(id) ? "Hapus dari simpanan" : "Simpan lowongan"}: ${E(j.title)}">${I.mark}</button>
+      <button class="ghostbtn" type="button" id="jd-share" aria-label="Bagikan lowongan">${I.share}</button>
+      ${j.closed ? `<span class="apply off">Lowongan ditutup</span>`
+        : `<a class="apply" href="${E(L.withUtm(p.checkout_url, id))}" target="_blank" rel="noopener">Lamar sekarang ${I.arrow}</a>`}`;
+    $("#jd-body").scrollTop = 0;
+    jd.classList.add("open"); scrim.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (push) history.replaceState(null, "", `#loker=${encodeURIComponent(id)}`);
+    setTimeout(() => $("#jd-close").focus(), 40);
+  }
+  function closeJob() {
+    if (!current) return;
+    current = null;
+    jd.classList.remove("open"); scrim.classList.remove("open");
+    document.body.style.overflow = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    lastFocus?.focus?.();
+  }
+  function openFromHash() {
+    const m = location.hash.match(/^#loker=(.+)$/);
+    if (m) openJob(decodeURIComponent(m[1]), false);
+  }
+  async function shareJob() {
+    const j = cache.get(current); if (!j) return;
+    const url = `${location.origin}${location.pathname}#loker=${encodeURIComponent(current)}`;
+    const text = `Lowongan ${j.title}${j.company ? ` di ${j.company}` : ""}${j.loc ? `, ${j.loc}` : ""}`;
+    try { if (navigator.share) { await navigator.share({ title: j.title, text, url }); return; } }
+    catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); window.LYNK.toast("Link lowongan disalin"); }
+    catch { window.LYNK.toast(url); }
+  }
+  $("#jd-close").innerHTML = I.x;
+  $("#jd-close").addEventListener("click", closeJob);
+  scrim.addEventListener("click", closeJob);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current) closeJob(); });
+  window.addEventListener("hashchange", openFromHash);
+  document.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-save]"); if (s) { toggleSave(s.dataset.save); return; }
+    const o = e.target.closest("[data-open]"); if (o) { openJob(o.dataset.open); return; }
+    if (e.target.closest("#jd-share")) shareJob();
+  });
+
+  /* ---------- Teks hero ---------- */
+  const head = $("#headline");
+  head.innerHTML = String(C.headline || "").replace(/<(?!\/?em>)[^>]*>/g, "");
+  const bag = document.querySelector("#cara-melamar svg"); if (bag) bag.outerHTML = I.case;
+})();
+</script>
